@@ -11,3 +11,11 @@ instance Show Item where
    show Sword = "sword"
    show Bow = "bow"
    show MagicWand = "magic wand"
+
+data Mob = Mummy | Skeleton Item | Witch (Maybe Item) deriving (Eq, Show)
+
+--data Skeleton Item | Witch Maybe Item
+--instance Show Mob where
+--   show Mummy = "mummy"
+--   show Skeleton = "skeleton"
+--   show Witch = "witch"
