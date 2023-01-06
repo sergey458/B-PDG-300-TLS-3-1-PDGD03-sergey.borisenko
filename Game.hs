@@ -5,5 +5,5 @@
 -- Haskell Pool Day 3
 -} 
 
-data Item = Sword | Bow | MagicWand
+data Item = Sword | Bow | MagicWand deriving (Eq)
 
