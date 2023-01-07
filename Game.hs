@@ -18,7 +18,7 @@ instance Show Mob where
    show Mummy = "mummy"
    show (Skeleton Bow) = "doomed archer"
    show (Skeleton Sword) = "dead knight"
-   show (Skeleton (Just x)) = "skeleton holding a " ++ (show x)
+   show (Skeleton x) = "skeleton holding a " ++ (show x)
    show (Witch (Just MagicWand)) = "sorceress"
    show (Witch Nothing) = "witch"
    show (Witch (Just x)) = "witch holding a " ++ (show x)
@@ -53,3 +53,14 @@ equip Sword (Witch _) = Just (Witch (Just Sword))
 equip Bow (Witch _) = Just (Witch (Just Bow))
 equip MagicWand (Witch _) = Just createSorceress
 equip _ _ = Nothing
+
+class HasItem a where
+   getItem :: a -> Maybe Item
+   hasItem :: a -> Bool
+   hasItem mob = getItem mob /= Nothing
+
+instance HasItem Mob where
+   getItem (Skeleton aa) = Just aa
+   getItem (Witch (Nothing)) = Nothing
+   getItem (Witch (Just aa)) = Just aa
+   getItem (Mummy) = Nothing
