@@ -12,7 +12,16 @@ instance Show Item where
    show Bow = "bow"
    show MagicWand = "magic wand"
 
-data Mob = Mummy | Skeleton Item | Witch (Maybe Item) deriving (Eq, Show)
+data Mob = Mummy | Skeleton Item | Witch (Maybe Item) deriving (Eq)
+
+instance Show Mob where
+   show Mummy = "mummy"
+   show (Skeleton Bow) = "doomed archer"
+   show (Skeleton Sword) = "dead knight"
+   show (Skeleton (Just x)) = "skeleton holding a " ++ (show x)
+   show (Witch (Just MagicWand)) = "sorceress"
+   show (Witch Nothing) = "witch"
+   show (Witch (Just x)) = "witch holding a " ++ (show x)
 
 createMummy :: Mob
 createMummy = Mummy
