@@ -30,10 +30,9 @@ createSorceress :: Mob
 createSorceress = Witch (Just MagicWand)
 
 create :: String -> Maybe Mob
-create x
-   | x == "mummy" = Just createMummy
-   | x == "doomed archer" = Just createArcher
-   | x == "dead knight" = Just createKnight
-   | x == "witch" = Just createWitch
-   | x == "sorceress" = Just createSorceress
-   | otherwise = Nothing
+create "mummy" = Just createMummy
+create "doomed archer" = Just createArcher
+create "dead knight" = Just createKnight
+create "witch" = Just createWitch
+create "sorceress" = Just createSorceress
+create other = Nothing
