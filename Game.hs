@@ -29,8 +29,11 @@ createWitch = Witch Nothing
 createSorceress :: Mob
 createSorceress = Witch (Just MagicWand)
 
---data Skeleton Item | Witch Maybe Item
---instance Show Mob where
---   show Mummy = "mummy"
---   show Skeleton = "skeleton"
---   show Witch = "witch"
+create :: String -> Maybe Mob
+create x
+   | x == "mummy" = Just createMummy
+   | x == "doomed archer" = Just createArcher
+   | x == "dead knight" = Just createKnight
+   | x == "witch" = Just createWitch
+   | x == "sorceress" = Just createSorceress
+   | otherwise = Nothing
